@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ko Min Aircon Services — Auto Confirm & Channel Reply</title>
+  <style>
+    :root {
+      --bg: #eef4f9;
+      --card: #ffffff;
+      --primary: #0284c7;
+      --primary-dark: #0f172a;
+      --accent: #06b6d4;
+      --viber: #7360f2;
+      --telegram: #0088cc;
+      --messenger: #0084ff;
+      --success: #059669;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #dce6f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(6, 182, 212, 0.14), transparent 36%),
+        radial-gradient(circle at 92% 12%, rgba(2, 132, 199, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #0f172a 0%, #0369a1 52%, #0891b2 100%);
+      color: #fff;
+      padding: 22px 26px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 32px rgba(3, 105, 161, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(103, 232, 249, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+    .brand-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .aircon-3d-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      backdrop-filter: blur(8px);
+    }
+    header h1 { margin: 0; font-size: 1.42rem; font-weight: 700; }
+    header p { margin: 4px 0 0; color: #e0f2fe; font-size: 0.9rem; }
+
+    .count-badge {
+      position: relative;
+      z-index: 1;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.16);
+    }
+    .auto-banner {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: var(--primary-dark);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 14px; font-size: 1.12rem; color: var(--primary-dark);
+      border-bottom: 1px solid var(--border); padding-bottom: 8px;
+    }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    input[type="text"], input[type="tel"], select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 0.94rem; font-family: inherit; background: #fff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 540px) { .row-2 { grid-template-columns: 1fr; } }
+    .req-box {
+      background: #f8fbff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 0.92rem;
+    }
+    .tech-card {
+      display: flex; gap: 14px; align-items: center; background: #f8fbff;
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 12px 0;
+      flex-wrap: wrap;
+    }
+    .tech-img {
+      width: 84px; height: 84px; border-radius: 14px; object-fit: cover;
+      border: 2px solid var(--primary); background: #e2e8f0;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 15px; border-radius: 10px; border: none; font-weight: 600;
+      font-size: 0.92rem; cursor: pointer; font-family: inherit; text-decoration: none; color: #fff;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0891b2);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24);
+    }
+    .btn-success { background: var(--success); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-viber { background: var(--viber); }
+    .btn-telegram { background: var(--telegram); }
+    .btn-messenger { background: var(--messenger); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    pre {
+      white-space: pre-wrap; background: #f8fbff; padding: 12px; border-radius: 10px;
+      border: 1px solid #bae6fd; font-family: inherit; font-size: 0.88rem;
+    }
+    .pill {
+      display: inline-block; background: #dcfce7; color: #15803d; padding: 4px 12px;
+      border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+    }
+    .muted { font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-wrap">
+        <div class="aircon-3d-badge" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="acBody3dConf" x1="8" y1="10" x2="56" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="65%" stop-color="#E0F2FE"/>
+                <stop offset="100%" stop-color="#93C5FD"/>
+              </linearGradient>
+              <linearGradient id="acVent3dConf" x1="12" y1="24" x2="52" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0F172A"/>
+                <stop offset="100%" stop-color="#0369A1"/>
+              </linearGradient>
+              <linearGradient id="coolWave3dConf" x1="32" y1="33" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#67E8F9"/>
+                <stop offset="100%" stop-color="#0284C7"/>
+              </linearGradient>
+              <filter id="soft3dShadowConf" x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#082F49" flood-opacity="0.35"/>
+              </filter>
+            </defs>
+            <g filter="url(#soft3dShadowConf)">
+              <rect x="8" y="10" width="48" height="22" rx="6" fill="url(#acBody3dConf)"/>
+              <rect x="12" y="24" width="40" height="4" rx="2" fill="url(#acVent3dConf)"/>
+              <circle cx="48" cy="17" r="2.2" fill="#22D3EE"/>
+              <path d="M14 15H30" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M20 35C20 40 16 43 16 47" stroke="url(#coolWave3dConf)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M44 35C44 40 48 43 48 47" stroke="url(#coolWave3dConf)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M32 36V56M25 41L39 51M39 41L25 51" stroke="#E0F2FE" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1>Ko Min Aircon Services — Service Confirm &amp; Reply</h1>
+          <p>Google Sheet မှ Service Request များကို Auto ဖော်ပြပေးပြီး Telegram / Viber မှ တိုက်ရိုက် Reply ပြန်ပို့ပါ</p>
+        </div>
+      </div>
+      <div class="count-badge" id="requestCountBadge">Service Request: 0 ခု</div>
+    </header>
+
+    <div class="auto-banner" id="autoStatusBanner">
+      <span id="autoStatusText">Service Request အခြေအနေ စစ်ဆေးနေပါသည်...</span>
+      <button type="button" class="btn btn-secondary" onclick="refreshAllSources()">ပြန်လည်စစ်ဆေးမည်</button>
+    </div>
+
+    <div class="card">
+      <h2>၁။ လက်ခံရရှိသော Service Request ရွေးချယ်ရန် (စုစုပေါင်း <span id="inlineCount">0</span> ခု)</h2>
+      <div class="form-group">
+        <label for="reqSelect">Service Request List</label>
+        <select id="reqSelect" onchange="onSelectRequest()"></select>
+      </div>
+      <div class="req-box" id="reqDetailsBox">
+        လက်ရှိတွင် Service Request မရှိသေးပါ။
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>၂။ Ko Min Aircon Services — Confirm &amp; ဝန်ထမ်းအချက်အလက်</h2>
+      <div class="row-2">
+        <div class="form-group">
+          <label for="companyPhone">Ko Min Aircon Services ဖုန်းနံပါတ်</label>
+          <input type="tel" id="companyPhone" value="09-450000000" oninput="buildReply()" />
+        </div>
+        <div class="form-group">
+          <label for="confirmStatus">Confirm အခြေအနေ</label>
+          <select id="confirmStatus" onchange="buildReply()">
+            <option value="Service Request ကို လက်ခံရရှိပြီး အတည်ပြုပါသည် (Confirmed)">Service Request ကို လက်ခံရရှိပြီး အတည်ပြုပါသည် (Confirmed)</option>
+            <option value="ဝန်ထမ်း ထွက်ခွာနေပါပြီ (On The Way)">ဝန်ထမ်း ထွက်ခွာနေပါပြီ (On The Way)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="staffName">လာရောက်မည့် ဝန်ထမ်းအမည် *</label>
+          <input type="text" id="staffName" placeholder="ဥပမာ - ကိုဇော်မင်း" oninput="buildReply()" />
+        </div>
+        <div class="form-group">
+          <label for="staffId">ဝန်ထမ်းအမှတ် *</label>
+          <input type="text" id="staffId" placeholder="ဥပမာ - KMAC-007" oninput="buildReply()" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="staffPhone">လာရောက်မည့် ဝန်ထမ်း ဖုန်းနံပါတ် *</label>
+          <input type="tel" id="staffPhone" placeholder="09xxxxxxxxx" oninput="buildReply()" />
+        </div>
+        <div class="form-group">
+          <label for="staffPhotoInput">ဝန်ထမ်းပုံ ရွေးချယ်ရန် (Photo)</label>
+          <input type="file" id="staffPhotoInput" accept="image/*" onchange="onPhotoChange(event)" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="custTgReply">Customer Telegram Username (Customer ပို့ထားလျှင် Auto ပါမည်)</label>
+          <input type="text" id="custTgReply" placeholder="username" oninput="buildReply()" />
+        </div>
+        <div class="form-group">
+          <label for="custViberReply">Customer Viber / ဖုန်းနံပါတ် (Customer ဖုန်း Auto ပါမည်)</label>
+          <input type="tel" id="custViberReply" placeholder="09xxxxxxxxx" oninput="buildReply()" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="noteText">ထပ်တိုး မှတ်ချက်</label>
+        <input type="text" id="noteText" value="သတ်မှတ်ရက်နှင့် အချိန်အတိုင်း ဝန်ထမ်းမှ ဆက်သွယ်လာရောက်ပါမည်။" oninput="buildReply()" />
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="confirmNow()">Confirm ပြုလုပ်ပြီး Reply ပြင်ဆင်မည်</button>
+    </div>
+
+    <div class="card" id="replyCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0; border:none; padding:0;">၃။ Customer ပို့လိုက်သော Channel မှ Reply ပြန်ပို့ရန်</h2>
+        <span class="pill" id="statusBadge">Confirmed</span>
+      </div>
+
+      <div class="tech-card">
+        <img
+          id="staffPreviewImg"
+          class="tech-img"
+          alt="ဝန်ထမ်းပုံ"
+          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'><rect width='84' height='84' fill='%23e2e8f0'/><circle cx='42' cy='31' r='14' fill='%2394a3b8'/><path d='M16 71c2-14 14-20 26-20s24 6 26 20' fill='%2394a3b8'/></svg>"
+        />
+        <div>
+          <div><strong>လာရောက်မည့် ဝန်ထမ်း:</strong> <span id="outStaffName">-</span></div>
+          <div><strong>ဝန်ထမ်းအမှတ်:</strong> <span id="outStaffId">-</span></div>
+          <div><strong>ဝန်ထမ်း ဖုန်းနံပါတ်:</strong> <span id="outStaffPhone">-</span></div>
+          <div><strong>Ko Min Aircon Services ဖုန်း:</strong> <span id="outCompanyPhone">-</span></div>
+        </div>
+      </div>
+
+      <pre id="replyTextBox"></pre>
+
+      <div class="btn-row">
+        <a class="btn btn-telegram" id="replyTelegramLink" target="_blank" rel="noopener">Telegram မှ Reply ပြန်မည်</a>
+        <a class="btn btn-viber" id="replyViberLink" target="_blank" rel="noopener" onclick="copyReplySilent()">Viber မှ Reply ပြန်မည်</a>
+        <a class="btn btn-messenger" id="replyMessengerLink" target="_blank" rel="noopener" onclick="copyReplySilent()">Messenger မှ Reply ပြန်မည်</a>
+        <button type="button" class="btn btn-success" onclick="copyReply()">စာသား ကူးယူမည်</button>
+        <button type="button" class="btn btn-secondary" onclick="downloadStaffPhoto()">ဝန်ထမ်းပုံ Download</button>
+      </div>
+      <div class="muted" style="margin-top:8px;">
+        * ဝန်ထမ်းပုံကို <strong>ဝန်ထမ်းပုံ Download</strong> နှိပ်၍ သိမ်းပြီး Telegram / Viber chat ထဲ ပူးတွဲပို့နိုင်ပါသည်။
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIRM_CONFIG = {
+      googleSheetWebAppUrl: "" // request.html မှာ ထည့်ထားတဲ့ Apps Script URL နဲ့ တူညီအောင် ထည့်ပါ
+    };
+
+    const STORAGE_KEY = "komin_aircon_requests_v1";
+    let requestsList = [];
+    let currentReq = null;
+    let staffPhotoData = document.getElementById("staffPreviewImg").src;
+    const mmk = (n) => Number(n || 0).toLocaleString("en-US") + " MMK";
+
+    function toViberIntlNumber(rawPhone) {
+      const digits = (rawPhone || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("09")) return "959" + digits.slice(2);
+      if (digits.startsWith("9") && digits.length === 9) return "95" + digits;
+      return digits;
+    }
+
+    function decodeHashPayload(hashStr) {
+      if (!hashStr) return null;
+      const m = hashStr.match(/#req=([A-Za-z0-9+/=]+)/);
+      if (!m) return null;
+      try {
+        return JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadLocalRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalRequests(arr) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      } catch (e) {}
+    }
+
+    function mergeRequests(primaryList, secondaryList) {
+      const map = new Map();
+      [...(primaryList || []), ...(secondaryList || [])].forEach((item) => {
+        if (item && item.reqId && !map.has(item.reqId)) {
+          map.set(item.reqId, item);
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    async function fetchSheetRequests() {
+      const url = (CONFIRM_CONFIG.googleSheetWebAppUrl || "").trim();
+      if (!url) return null;
+      const res = await fetch(url, { cache: "no-store" });
+      const data = await res.json();
+      if (data && data.ok && Array.isArray(data.requests)) {
+        return data.requests;
+      }
+      return null;
+    }
+
+    async function refreshAllSources() {
+      let arr = loadLocalRequests();
+      const incoming = decodeHashPayload(window.location.hash);
+      if (incoming && incoming.reqId) {
+        arr = mergeRequests([incoming], arr);
+        saveLocalRequests(arr);
+      }
+
+      let sourceLabel = "Local / Link";
+      try {
+        const sheetItems = await fetchSheetRequests();
+        if (sheetItems) {
+          arr = mergeRequests(sheetItems, arr);
+          saveLocalRequests(arr);
+          sourceLabel = "Google Sheets";
+        }
+      } catch (err) {
+        // Fallback to local/hash data if network fails
+      }
+
+      const prevSelectedId = document.getElementById("reqSelect").value;
+      requestsList = arr;
+      updateCountUI();
+
+      const sel = document.getElementById("reqSelect");
+      if (!requestsList.length) {
+        sel.innerHTML = `<option value="">လက်ရှိ Service Request မရှိသေးပါ</option>`;
+        currentReq = null;
+        document.getElementById("autoStatusText").textContent = `Service Request အသစ် စောင့်ဆိုင်းနေပါသည် (0 ခု • ${sourceLabel})`;
+        document.getElementById("reqDetailsBox").innerHTML = "လက်ရှိတွင် Service Request မရှိသေးပါ။";
+        buildReply();
+        return;
+      }
+
+      sel.innerHTML = requestsList
+        .map((r, idx) => `<option value="${r.reqId}">${idx + 1}. ${r.reqId} — ${r.name} (${r.channel || "Channel"} | ${r.date} ${r.time})</option>`)
+        .join("");
+
+      const targetId =
+        (incoming && incoming.reqId) ||
+        (requestsList.some((x) => x.reqId === prevSelectedId) ? prevSelectedId : requestsList[0].reqId);
+
+      sel.value = targetId;
+      document.getElementById("autoStatusText").textContent =
+        `Auto Synced (${sourceLabel}): Service Request ${requestsList.length} ခု ရရှိထားပါသည် (Update: ${new Date().toLocaleTimeString()})`;
+      onSelectRequest();
+    }
+
+    function updateCountUI() {
+      const c = requestsList.length;
+      document.getElementById("requestCountBadge").textContent = `Service Request: ${c} ခု`;
+      document.getElementById("inlineCount").textContent = String(c);
+    }
+
+    function onSelectRequest() {
+      const id = document.getElementById("reqSelect").value;
+      currentReq = requestsList.find((r) => r.reqId === id) || null;
+      const box = document.getElementById("reqDetailsBox");
+
+      if (!currentReq) {
+        box.innerHTML = "လက်ရှိတွင် Service Request မရှိသေးပါ။";
+        buildReply();
+        return;
+      }
+
+      document.getElementById("custTgReply").value = currentReq.custTelegram || "";
+      document.getElementById("custViberReply").value = currentReq.phone || "";
+
+      const svcHtml = (currentReq.services || []).map((s) => `<li>${s.name} — <strong>${mmk(s.price)}</strong></li>`).join("");
+      box.innerHTML = `
+        <div><strong>Request ID:</strong> ${currentReq.reqId}</div>
+        <div><strong>Customer:</strong> ${currentReq.name} (${currentReq.phone})</div>
+        <div><strong>Customer Channel:</strong> ${currentReq.channel || "-"}${currentReq.custTelegram ? ` (@${currentReq.custTelegram})` : ""}</div>
+        <div><strong>ရက်စွဲ / အချိန်:</strong> ${currentReq.date} | ${currentReq.time}</div>
+        <div><strong>လိပ်စာ:</strong> ${currentReq.address}</div>
+        <div><strong>Google Map:</strong> ${currentReq.mapUrl ? `<a href="${currentReq.mapUrl}" target="_blank" rel="noopener">${currentReq.mapUrl}</a>` : "မထည့်ထားပါ"}</div>
+        <div><strong>ဝန်ဆောင်မှုများ:</strong><ul style="margin:4px 0 6px 18px;">${svcHtml}</ul></div>
+        <div><strong>ခန့်မှန်းစုစုပေါင်း:</strong> <strong>${mmk(currentReq.total)}</strong></div>
+      `;
+      buildReply();
+    }
+
+    function onPhotoChange(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        staffPhotoData = ev.target.result;
+        document.getElementById("staffPreviewImg").src = staffPhotoData;
+        buildReply();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadStaffPhoto() {
+      const a = document.createElement("a");
+      a.href = staffPhotoData;
+      const idVal = (document.getElementById("staffId").value || "staff").trim().replace(/\s+/g, "_");
+      a.download = `komin-aircon-${idVal}.png`;
+      a.click();
+    }
+
+    function buildReply() {
+      const companyPhone = document.getElementById("companyPhone").value.trim() || "-";
+      const status = document.getElementById("confirmStatus").value;
+      const sName = document.getElementById("staffName").value.trim() || "-";
+      const sId = document.getElementById("staffId").value.trim() || "-";
+      const sPhone = document.getElementById("staffPhone").value.trim() || "-";
+      const custTg = (document.getElementById("custTgReply").value || "").trim().replace(/^@/, "");
+      const custViberRaw = (document.getElementById("custViberReply").value || "").trim();
+      const note = document.getElementById("noteText").value.trim();
+
+      document.getElementById("statusBadge").textContent = status;
+      document.getElementById("outStaffName").textContent = sName;
+      document.getElementById("outStaffId").textContent = sId;
+      document.getElementById("outStaffPhone").textContent = sPhone;
+      document.getElementById("outCompanyPhone").textContent = companyPhone;
+      document.getElementById("staffPreviewImg").src = staffPhotoData;
+
+      if (!currentReq) {
+        document.getElementById("replyTextBox").textContent = "Service Request ရရှိပြီးမှ Reply စာသား ထွက်ပေါ်ပါမည်။";
+        return;
+      }
+
+      const svcLines = (currentReq.services || []).map((s) => `• ${s.name} (${mmk(s.price)})`).join("\n");
+      const
